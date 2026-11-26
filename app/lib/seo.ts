@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Config } from "./config";
 
 export const SITE = {
   name: "Vellora Agency",
   shortName: "Vellora",
-  url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://vellora.dynamisos.in").origin,
+  url: new URL(Config.siteUrl).origin,
   tagline: "Websites, Apps, AI & SEO for Growing Businesses",
   description: "Vellora Agency builds business websites, web and mobile apps, AI integrations, and SEO foundations for startups and growing businesses. Explore our work.",
   email: "velloraagency@dynamisos.in",

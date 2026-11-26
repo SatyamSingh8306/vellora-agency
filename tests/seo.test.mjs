@@ -8,7 +8,11 @@ const code = ts.transpileModule(readFileSync("app/lib/seo.ts", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const seo = {};
-runInNewContext(code, { exports: seo, URL, process: { env: { NEXT_PUBLIC_SITE_URL: "https://agency.example/" } } });
+runInNewContext(code, {
+  exports: seo,
+  URL,
+  require: () => ({ Config: { siteUrl: "https://agency.example/" } }),
+});
 const { SEO_PAGES, SITE, OG_IMAGE_PATH, pageMetadata, pageBreadcrumbs, pageGraph, siteGraph, serializeJsonLd } = seo;
 
 test("every public page has unique metadata, a self canonical, and working share image", () => {
