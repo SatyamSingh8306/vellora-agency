@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import ImageLightbox from "./ImageLightbox";
 import { WORK_PROJECTS, projectShots } from "../lib/works";
@@ -40,15 +41,23 @@ export default function WorkProjects() {
                     {project.summary}
                   </p>
                 </div>
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-neutral-950 transition-colors hover:text-[#3054ff] lg:col-start-2"
-                >
-                  Visit live site
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 lg:col-start-2">
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-neutral-950 transition-colors hover:text-[#3054ff]"
+                  >
+                    Visit live site
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                  {project.slug === "dynamisos" ? (
+                    <Link href="/work/dynamisos" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-[#3054ff] underline-offset-4 hover:underline">
+                      Read the case study
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  ) : null}
+                </div>
               </div>
 
               <button

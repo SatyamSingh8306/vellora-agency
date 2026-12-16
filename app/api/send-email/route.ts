@@ -98,7 +98,7 @@ export async function POST(request: Request) {
 
     const resend = new Resend(process.env.RESEND_API_KEY);
     const result = await resend.emails.send({
-      from: `Vellora Agency <${SITE.email}>`,
+      from: `Vellora Agency <${SITE.senderEmail || SITE.email}>`,
       to: SITE.email,
       replyTo: email,
       subject: "New project inquiry — Vellora Agency",

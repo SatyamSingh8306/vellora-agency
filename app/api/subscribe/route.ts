@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { SITE } from "@/app/lib/seo";
 
-const FROM = `Vellora Agency <${SITE.email}>`;
+const FROM = `Vellora Agency <${SITE.senderEmail || SITE.email}>`;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfCbbis9ElBkkzYQjCX7cjU2I3fGC7VlKoM-3w8ZqoIghJa_w/formResponse";
 

@@ -3,10 +3,12 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 ## Getting Started
 
 Copy `.env.example` to `.env` and configure `RESEND_API_KEY`. The sending domain
-for `velloraagency@dynamisos.in` must be verified in Resend. Project inquiries from
-`/contact` are saved to the inquiry Google Form first. When Resend is configured,
-a best-effort notification is delivered only to the agency inbox, with the visitor's
-email as the reply-to. No visitor confirmation email is sent. If Google rejects
+for `velloraagency@dynamisos.in` (the Resend `from` address in `SITE.senderEmail`)
+must be verified in Resend — a Gmail address cannot be a Resend sender. Project
+inquiries from `/contact` are saved to the inquiry Google Form first. When Resend
+is configured, a best-effort notification is delivered only to the agency inbox
+at `velloraagency8306@gmail.com`, with the visitor's email as the reply-to.
+No visitor confirmation email is sent. If Google rejects
 the save, the form keeps the entered details so visitors can retry.
 
 The inquiry form uses these Google Forms fields:

@@ -18,14 +18,21 @@ export default function EcotonePage() {
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
           <aside className="h-fit rounded-[2rem] bg-[#dce4ff] p-6 sm:p-8">
             <h2 className="text-sm font-semibold text-[#3054ff]">The outcome</h2>
-            <p className="font-instrument-serif mt-3 text-2xl leading-tight">An active channel for new clients.</p>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-700">Ecotone is receiving clients through the website, with improved visibility in relevant searches.</p>
-            <div className="mt-4 border-t border-[#3054ff]/15 pt-4">
-              <p className="text-sm font-semibold text-neutral-950">Kevisi</p>
-              <p className="mt-1 text-xs text-neutral-600">Founder, Ecotone Tours &amp; Travels</p>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-700">Shared positive feedback on the website.</p>
-            </div>
-            <p className="mt-4 text-xs leading-relaxed text-neutral-600">Feedback summary and results shared by Vellora.</p>
+            <p className="font-instrument-serif mt-3 text-2xl leading-tight">Enquiries from the website, month after month.</p>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700">Since launch, Ecotone has started receiving real client inquiries — and paying travellers — through the website. People searching for Nagaland and Northeast India trips now find Ecotone online, explore the experiences, and write in with their dates ready.</p>
+            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-neutral-700">
+              <li><strong className="font-semibold text-neutral-950">New client channel:</strong> bookings now come in through the website, not only referrals and social media.</li>
+              <li><strong className="font-semibold text-neutral-950">Ready-to-talk enquiries:</strong> visitors arrive knowing the trip and their travel dates, so the first conversation starts closer to a booking.</li>
+              <li><strong className="font-semibold text-neutral-950">Visibility where it matters:</strong> improved visibility in relevant travel searches across Northeast India.</li>
+            </ul>
+            <figure className="mt-5 border-t border-[#3054ff]/15 pt-4">
+              <blockquote className="font-instrument-serif text-xl leading-snug text-neutral-950">&ldquo;Before the website, travellers found us mainly through referrals and social media. Now people discover our trips online, read the experiences, and contact us with their dates in mind. The website brings us clients — it has become part of how we grow.&rdquo;</blockquote>
+              <figcaption className="mt-3">
+                <p className="text-sm font-semibold text-neutral-950">Kevisi</p>
+                <p className="mt-1 text-xs text-neutral-600">Founder, Ecotone Tours &amp; Travels</p>
+              </figcaption>
+            </figure>
+            <p className="mt-4 text-xs leading-relaxed text-neutral-600">Founder feedback edited and approved for publication; results shared by Vellora.</p>
           </aside>
           <div className="space-y-10 leading-relaxed text-neutral-600">
             <section><h2 className="font-instrument-serif mb-4 text-3xl text-neutral-950">The business need</h2><p>Ecotone offers locally guided trips across Nagaland and Northeast India. A useful website needs to help prospective travellers understand the experiences available and take the next step toward planning a trip.</p></section>

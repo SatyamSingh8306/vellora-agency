@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { preload } from "react-dom";
 import Hls from "hls.js";
 import { motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import Link from "next/link";
 import EvilLink from "./EvilLink";
 
@@ -71,6 +71,16 @@ export default function AiHero() {
       <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" />
 
       <div className="relative z-10 mx-auto mt-20 flex min-h-screen max-w-5xl flex-col items-center justify-center space-y-8 px-4 pb-20 text-center sm:space-y-12 sm:px-6">
+        <motion.span
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1, duration: 0.5 }}
+          className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-wide text-white backdrop-blur-sm sm:text-sm"
+        >
+          <BadgeCheck className="h-4 w-4 shrink-0 text-[#8fa2ff]" aria-hidden="true" />
+          Websites · Apps · AI · SEO — for businesses in Northeast India &amp; worldwide
+        </motion.span>
+
         <motion.h1
           className="font-instrument-sans max-w-4xl text-5xl leading-[1.02] font-semibold tracking-tighter text-white sm:text-7xl lg:text-[92px]"
           initial={false}
@@ -86,7 +96,7 @@ export default function AiHero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4, duration: 0.6 }}
         >
-          Digital products designed clearly, built properly, and ready to grow.
+          Digital products designed clearly, built properly, and ready to grow — for businesses in Northeast India and worldwide.
         </motion.p>
 
         <motion.div

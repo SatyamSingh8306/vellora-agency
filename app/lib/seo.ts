@@ -6,11 +6,16 @@ export const SITE = {
   shortName: "Vellora",
   url: new URL(Config.siteUrl).origin,
   tagline: "Websites, Apps, AI & SEO for Growing Businesses",
-  description: "Vellora Agency builds business websites, web and mobile apps, AI integrations, and SEO foundations for startups and growing businesses. Explore our work.",
-  email: "velloraagency@dynamisos.in",
+  description: "Vellora Agency builds websites, web and mobile apps, AI integrations, and SEO foundations for growing businesses in Northeast India and worldwide. Explore our work.",
+  email: "velloraagency8306@gmail.com",
+  // Resend sender only: Resend requires a verified domain, so a Gmail
+  // address cannot be used as the `from` address for form notifications.
+  senderEmail: "velloraagency@dynamisos.in",
   bookingUrl: "https://cal.com/satyam-singh-oshgny/15min",
   linkedinUrl: "https://www.linkedin.com/showcase/vellora-agency",
-  locale: "en_US",
+  locale: "en_IN",
+  // Primary near-term market first, worldwide as the broader service area.
+  areaServed: ["Northeast India", "India", "Worldwide"] as const,
 } as const;
 
 export const OG_IMAGE_PATH = "/opengraph-image.jpg";
@@ -27,13 +32,13 @@ type PageDefinition = {
 // Shared by metadata, structured data, breadcrumbs, and the sitemap.
 export const SEO_PAGES = {
   "/": {
-    title: "Websites, Apps, AI & SEO Services",
+    title: "Websites, Apps, AI & SEO Services in India",
     description: SITE.description,
     label: "Home",
   },
   "/services": {
     title: "Website, App, AI & SEO Development Services",
-    description: "Explore website design, app development, AI integrations, workflow automation, and technical SEO. Find the right support for your next business project.",
+    description: "Website design, app development, AI integrations, workflow automation, and technical SEO for businesses in Northeast India and worldwide. Explore each service.",
     label: "Services", type: "CollectionPage",
   },
   "/services/websites": {
@@ -58,13 +63,18 @@ export const SEO_PAGES = {
   },
   "/work": {
     title: "Website Portfolio & Client Case Studies",
-    description: "See Vellora’s website and product portfolio, including Ecotone Tours & Travels. Explore live builds, interface details, and the thinking behind the work.",
+    description: "See Vellora’s website and product portfolio, including Ecotone Tours & Travels and DynamisOS. Explore live builds, interface details, and the thinking behind the work.",
     label: "Our work", type: "CollectionPage",
   },
   "/work/ecotone": {
     title: "Ecotone Tours & Travels Website Case Study",
     description: "See how Vellora helped Ecotone Tours & Travels build a business website that connects travel discovery with client inquiries, with feedback from founder Kevisi.",
     label: "Ecotone case study", parent: "/work",
+  },
+  "/work/dynamisos": {
+    title: "DynamisOS Product Marketing Website Case Study",
+    description: "See how Vellora built the DynamisOS marketing site explaining Dynamic Software Interfaces — primitives, Studio, and coding agents — with a clear early-access path.",
+    label: "DynamisOS case study", parent: "/work",
   },
   "/contact": {
     title: "Start a Website, App, AI or SEO Project",
@@ -123,6 +133,7 @@ export function siteGraph() {
       {
         "@type": "Organization", "@id": `${SITE.url}/#organization`,
         name: SITE.name, alternateName: SITE.shortName, url: SITE.url,
+        areaServed: [...SITE.areaServed],
         description: SITE.description, email: SITE.email,
         logo: { "@type": "ImageObject", url: `${SITE.url}/icon.svg` },
         image: `${SITE.url}${OG_IMAGE_PATH}`,
@@ -164,6 +175,7 @@ export function pageGraph(path: PagePath) {
       ...(page.serviceType ? [{
         "@type": "Service", "@id": `${url}#service`, url,
         name: page.serviceType, serviceType: page.serviceType, description: page.description,
+        areaServed: [...SITE.areaServed],
         provider: { "@id": `${SITE.url}/#organization` }, mainEntityOfPage: { "@id": `${url}#webpage` },
       }] : []),
     ],
