@@ -75,7 +75,7 @@ test("organization uses the supplied LinkedIn identity and real image paths", ()
   assert.equal(org["@type"], "Organization");
   assert.equal(org.sameAs[0], "https://www.linkedin.com/showcase/vellora-agency");
   assert.equal(org.image, `${SITE.url}${OG_IMAGE_PATH}`);
-  assert.ok(existsSync(`app${new URL(org.logo.url).pathname}`));
+  assert.ok(existsSync(`public${new URL(org.logo.url).pathname}`));
   assert.equal(org.address, undefined);
 });
 

@@ -14,21 +14,19 @@ export default function VelloraLogo({
 }: VelloraLogoProps) {
   const light = tone === "light";
   const mark =
-    markSize === "sm"
-      ? "h-7 w-7 text-[14px] rounded-[7px]"
-      : "h-8 w-8 text-base rounded-lg";
+    markSize === "sm" ? "h-7 w-7 rounded-[7px]" : "h-8 w-8 rounded-lg";
 
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span
-        className={`inline-flex shrink-0 items-center justify-center border-[1.5px] font-bold tracking-[-0.02em] ${mark} ${
-          light
-            ? "border-white/85 bg-white/15 text-white"
-            : "border-neutral-900 bg-neutral-900 text-white"
-        }`}
-        style={{ fontFamily: "var(--font-dm-sans), 'DM Sans', sans-serif" }}
-      >
-        V
+      <span className={`inline-flex shrink-0 items-center justify-center overflow-hidden bg-white shadow-sm ${mark}`}>
+        <picture className="block h-full w-full">
+          <source media="(prefers-reduced-motion: reduce)" srcSet="/vellora-logo.png" />
+          <img
+            src="/vellora-logo.gif"
+            alt="Vellora logo"
+            className="h-full w-full object-contain"
+          />
+        </picture>
       </span>
       <span
         className={`font-bold tracking-[-0.02em] ${

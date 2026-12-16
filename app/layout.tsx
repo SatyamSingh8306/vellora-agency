@@ -101,6 +101,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/vellora-logo.gif", sizes: "240x240", type: "image/gif" },
       { url: "/favicon.ico", sizes: "any" },
       { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },

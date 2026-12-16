@@ -135,7 +135,7 @@ export function siteGraph() {
         name: SITE.name, alternateName: SITE.shortName, url: SITE.url,
         areaServed: [...SITE.areaServed],
         description: SITE.description, email: SITE.email,
-        logo: { "@type": "ImageObject", url: `${SITE.url}/icon.svg` },
+        logo: { "@type": "ImageObject", url: `${SITE.url}/vellora-logo.png` },
         image: `${SITE.url}${OG_IMAGE_PATH}`,
         sameAs: [SITE.linkedinUrl],
         contactPoint: { "@type": "ContactPoint", email: SITE.email, contactType: "Project inquiries", url: `${SITE.url}/contact` },
